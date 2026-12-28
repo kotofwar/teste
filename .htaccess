@@ -1,0 +1,11 @@
+# Send the dynamic parts of the scam kit to the Node process (server.js) so the
+# panel, its API and the order notifications work on the normal Apache port.
+# Keep this file only if you host the kit from XAMPP; `node server.js` does
+# not need it.
+<IfModule mod_proxy_http.c>
+  RewriteEngine On
+  RewriteBase /v2sp/
+  RewriteRule ^panel(/.*)?$ http://127.0.0.1:8731/panel$1 [P,L]
+  RewriteRule ^admin(/.*)?$ http://127.0.0.1:8731/admin$1 [P,L]
+  RewriteRule ^api/(.+)$    http://127.0.0.1:8731/api/$1    [P,L]
+</IfModule>
