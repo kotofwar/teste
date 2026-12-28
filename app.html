@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="conn.secure_required">Verification Form</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="./lang.js"></script>
+    <style>
+        :where(.container, form, .input-field, header) {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            border: solid 1.5px #CACACA;
+            max-width: 500px;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            display: block;
+        }
+        *{ font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; }
+    </style>
+</head>
+<body>
+    <center>
+        <div class="alphani para">
+            <div style="display:flex;margin:15px 0;align-items: center; justify-content: center;text-align:center;">
+                <svg width="25" viewBox="0 0 17 17" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+                    <path d="M9.5 10.972c0 0.366-0.207 0.672-0.5 0.846v2.154h-1v-2.153c-0.294-0.174-0.5-0.48-0.5-0.847 0-0.552 0.447-1 1-1 0.551 0 1 0.447 1 1zM14.965 8.46v7.080c0 0.827-0.673 1.5-1.5 1.5h-9.989c-0.827 0-1.5-0.673-1.5-1.5v-7.080c0-0.827 0.673-1.5 1.5-1.5h0.024v-1.988c0-2.757 2.243-5 5-5s5 2.243 5 5v1.992c0.811 0.018 1.465 0.681 1.465 1.496zM4.5 6.96h8v-1.988c0-2.206-1.794-4-4-4s-4 1.794-4 4v1.988zM13.965 8.46c0-0.264-0.207-0.474-0.465-0.493v0.004h-10v-0.011h-0.024c-0.275 0-0.5 0.224-0.5 0.5v7.080c0 0.276 0.225 0.5 0.5 0.5h9.989c0.275 0 0.5-0.224 0.5-0.5v-7.080z" fill="#000000"></path>
+                </svg>
+                <span style="margin-left:5px" data-i18n="conn.secure_required">Votre connexion nécessite une sécurisation</span>
+            </div>
+            
+            <b style="margin:15px 0" data-i18n="conn.open_mobile_bank">Veuillez ouvrir votre application mobile bancaire pour vérifier et confirmer votre identité.</b><br>
+            
+            <!-- تأكد من أن رابط الصورة يعمل أو استبدله بصورة محلية -->
+            <img width="300" src="https://cdn-3ds.e-i.com/SOSD/sd/otp/1.1.6//images/validation_operation.gif" alt="Validation">
+            
+            <br><b style="margin:15px 0" data-i18n="conn.validate_on_phone">Veuillez valider votre opération sur votre téléphone mobile.</b><br>
+        </div>
+    </center>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="control.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

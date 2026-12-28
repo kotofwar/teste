@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="error.big">Error</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="./lang.js"></script>
+    <style>
+        body { font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; }
+    </style>
+</head>
+<body>
+    <center>
+        <header class="alphani site-header" id="header">
+            <h1 data-lead-id="site-header-title" data-i18n="error.big">ERREUR!!</h1>
+        </header>
+
+        <div class="main-content">
+            <svg width="60" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" fill="#ff0000" stroke="#ff0000">
+                <path fill="#ff0000" d="M195.2 195.2a64 64 0 0 1 90.496 0L512 421.504 738.304 195.2a64 64 0 0 1 90.496 90.496L602.496 512 828.8 738.304a64 64 0 0 1-90.496 90.496L512 602.496 285.696 828.8a64 64 0 0 1-90.496-90.496L421.504 512 195.2 285.696a64 64 0 0 1 0-90.496z"></path>
+            </svg>
+            <p class="main-content__body" data-lead-id="main-content-body" data-i18n="error.request_failed">Désolé, une erreur s'est produite lors de la demande de données. Veuillez réessayer plus tard.</p>
+        </div>
+    </center>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="control.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

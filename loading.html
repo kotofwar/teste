@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="loading.processing">Loading...</title>
+    <link href="./newfiles/bootstrap.css" rel="stylesheet">
+    <script src="./lang.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f8f9fa;
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0;
+        }
+        .loader-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #0E4595; 
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        p { color: #333; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <div class="loader-container">
+    <div class="alphani" id="att" style="font-family:normal">
+    <span data-i18n="loading.processing">Veuillez patienter pendant que nous traitons votre demande</span>
+    <br>
+    <span data-i18n="loading.dont_close">s.v.p ne pas fermer cette fenêtre</span>
+    <br><br>
+    <img src="https://msn-impissn.netlify.app/img/loader.gif">
+    </div>
+</div>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="control.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

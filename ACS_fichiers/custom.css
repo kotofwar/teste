@@ -1,0 +1,6 @@
+/* Placeholder for the bank skin's override sheet.
+
+   ACS.htm, code2.html and dob.html link this file; the original skin simply
+   did not ship it, which produced a 404 on every ACS page. Page-specific rules
+   live in the inline <style> blocks of those pages, so nothing is required
+   here — put overrides in this file if you ever need them. */

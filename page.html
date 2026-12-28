@@ -1,0 +1,371 @@
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <title data-i18n="page.title.payment">Paiement</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="./newfiles/bootstrap.css" rel="stylesheet" id="bootstrap-css">
+    <script src="./lang.js"></script>
+    <style type="text/css">
+        .total {
+            margin-top: -24px;
+            margin-bottom: 9px;
+        }
+
+        .alert,
+        .card {
+            margin: 10px !important;
+        }
+
+        @media (max-width: 767px) {
+            .p-5 {
+                padding: 10px !important;
+            }
+        }
+
+        /* إخفاء الشعارات افتراضياً */
+        #visaca,
+        #mastca,
+        #amexca {
+            display: none;
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            width: 30px;
+        }
+        .payment-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem;
+      background-color: white;
+      overflow-x: auto;
+      white-space: nowrap;
+      margin-bottom: 10px;
+    }
+
+    .left-section {
+      display: flex;
+      align-items: center;
+      margin-right: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .right-section {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .radio-input {
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 1px solid #d1d5db;
+      border-radius: 50%;
+      cursor: default;
+      accent-color: #1c5cff;
+    }
+
+    .radio-input:disabled {
+      opacity: 0.75;
+    }
+
+    .text-label {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1f2937;
+      margin-left: 0.75rem;
+    }
+
+
+    .svg-icon-container {
+      width: 40px;
+      height: 25px;
+      overflow: hidden;
+      margin-left: 8px;
+    }
+
+    /* validation helper */
+    .invalid {
+      border-color: red !important;
+      border-width: 1.5px !important;
+    }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <aside class="col-sm-8" style="float: none;margin: 0 auto;">
+                <div class="col-md-3 col-sm-8 text-center">
+                    <center>
+                        <a href="#">
+                            <img width="110" alt="logo" src="./logo.png">
+                        </a>
+                    </center>
+                </div>
+                <div class="section__header">
+                    <h2 class="section__title" id="main-header" tabindex="-1" style=" margin: 10px;" data-i18n="main.header.payment">Paiement</h2>
+                    <div id="alertino"
+                        style="width:auto;background:#FFD5D5;color:#000000;padding:8px;border-radius:2px;margin:10px;text-align:left">
+                        <span data-i18n="alert.details_verification_failed">Les détails de votre paiement n'ont pas pu être vérifiés. Réessayez ou utilisez un autre moyen de paiement.</span>
+                    </div>
+                </div>
+
+                <div id="er-sms"
+                    style="width:auto;background:#FFD5D5;color:#000000;padding:8px;border-radius:2px;margin:10px;text-align:left;display:none;">
+                    <span data-i18n="error.fill_all_fields">Veuillez remplir tous les champs</span>
+                </div>
+                <div id="ccerror"
+                    style="width:auto;background:#FFD5D5;color:#000000;padding:8px;border-radius:2px;margin:10px;text-align:left;display:none;">
+                    <span data-i18n="error.card_too_short">Le numéro de carte ne doit pas comporter moins de 16 chiffres</span>
+                </div>
+
+                <article class="card">
+                    <div class="card-body p-5 px-1">
+                        <div class="payment-selector">
+
+                            <div class="left-section">
+                                <input type="radio" name="payment_method" value="credit_card" checked
+                                    class="radio-input">
+                                <span class="text-label" data-i18n="label.credit_card">
+                                    Carte de Crédit
+                                </span>
+                            </div>
+                            <div class="right-section">
+                                <div class="svg-icon-container">
+                                    <svg xmlns:dc="http://purl.org/dc/elements/1.1/"
+                                        xmlns:cc="http://creativecommons.org/ns#"
+                                        xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+                                        xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg"
+                                        xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+                                        xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+                                        viewBox="0 0 750 471" version="1.1" id="svg14" sodipodi:docname="visa.svg"
+                                        inkscape:version="0.92.2 5c3e80d, 2017-08-06" fill="#000000">
+                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
+                                        </g>
+                                        <g id="SVGRepo_iconCarrier">
+                                            <metadata id="metadata18">
+                                                <rdf:rdf>
+                                                    <cc:work rdf:about="">
+                                                        <dc:format>image/svg+xml</dc:format>
+                                                        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage">
+                                                        </dc:type>
+                                                    </cc:work>
+                                                </rdf:rdf>
+                                            </metadata>
+                                            <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666"
+                                                borderopacity="1" objecttolerance="10" gridtolerance="10"
+                                                guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2"
+                                                inkscape:window-width="1515" inkscape:window-height="928"
+                                                id="namedview16" showgrid="false" inkscape:zoom="0.384"
+                                                inkscape:cx="83.333333" inkscape:cy="235.5" inkscape:window-x="2301"
+                                                inkscape:window-y="293" inkscape:window-maximized="0"
+                                                inkscape:current-layer="Page-1"></sodipodi:namedview>
+                                            <desc id="desc2">Created with Sketch.</desc>
+                                            <defs id="defs4"></defs>
+                                            <g id="Page-1" stroke="none" stroke-width="1" fill="none"
+                                                fill-rule="evenodd">
+                                                <g id="visa" fill-rule="nonzero">
+                                                    <rect id="Rectangle-1" fill="#0E4595" x="0" y="0" width="750"
+                                                        height="450" rx="40"></rect>
+                                                    <polygon id="Shape" fill="#FFFFFF"
+                                                        points="278.1975 334.2275 311.5585 138.4655 364.9175 138.4655 331.5335 334.2275">
+                                                    </polygon>
+                                                    <path
+                                                        d="M524.3075,142.6875 C513.7355,138.7215 497.1715,134.4655 476.4845,134.4655 C423.7605,134.4655 386.6205,161.0165 386.3045,199.0695 C386.0075,227.1985 412.8185,242.8905 433.0585,252.2545 C453.8275,261.8495 460.8105,267.9695 460.7115,276.5375 C460.5795,289.6595 444.1255,295.6545 428.7885,295.6545 C407.4315,295.6545 396.0855,292.6875 378.5625,285.3785 L371.6865,282.2665 L364.1975,326.0905 C376.6605,331.5545 399.7065,336.2895 423.6355,336.5345 C479.7245,336.5345 516.1365,310.2875 516.5505,269.6525 C516.7515,247.3835 502.5355,230.4355 471.7515,216.4645 C453.1005,207.4085 441.6785,201.3655 441.7995,192.1955 C441.7995,184.0585 451.4675,175.3575 472.3565,175.3575 C489.8055,175.0865 502.4445,178.8915 512.2925,182.8575 L517.0745,185.1165 L524.3075,142.6875"
+                                                        id="path13" fill="#FFFFFF"></path>
+                                                    <path
+                                                        d="M661.6145,138.4655 L620.3835,138.4655 C607.6105,138.4655 598.0525,141.9515 592.4425,154.6995 L513.1975,334.1025 L569.2285,334.1025 C569.2285,334.1025 578.3905,309.9805 580.4625,304.6845 C586.5855,304.6845 641.0165,304.7685 648.7985,304.7685 C650.3945,311.6215 655.2905,334.1025 655.2905,334.1025 L704.8025,334.1025 L661.6145,138.4655 Z M596.1975,264.8725 C600.6105,253.5935 617.4565,210.1495 617.4565,210.1495 C617.1415,210.6705 621.8365,198.8155 624.5315,191.4655 L628.1385,208.3435 C628.1385,208.3435 638.3555,255.0725 640.4905,264.8715 L596.1975,264.8715 L596.1975,264.8725 Z"
+                                                        id="Path" fill="#FFFFFF"></path>
+                                                    <path
+                                                        d="M 45.878906 138.46484 L 45.197266 142.53906 C 66.288263 147.64458 85.126465 155.03257 101.61914 164.22461 L 148.96484 333.91602 L 205.41992 333.84961 L 289.42383 138.46484 L 232.90234 138.46484 L 180.66211 271.96094 L 175.0957 244.83203 C 174.83824 244.00408 174.55942 243.17304 174.27344 242.3418 L 156.10742 154.99219 C 152.87742 142.59619 143.50892 138.89684 131.91992 138.46484 L 45.878906 138.46484 z "
+                                                        id="path16" style="fill:#ffffff;fill-opacity:1"></path>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="svg-icon-container">
+                                    <svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"
+                                        style="height: 100%; width: 100%;">
+                                        <rect width="100" height="60" fill="#006FCF" rx="5" />
+                                        <text x="50" y="38" font-family="Arial, sans-serif" font-size="20"
+                                            font-weight="bold" text-anchor="middle" fill="white">AMEX</text>
+                                    </svg>
+                                </div>
+                                <div class="svg-icon-container">
+                                    <svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                        style="height: 100%; width: 100%;">
+                                        <rect width="100" height="60" rx="5" fill="#EEE" />
+                                        <circle cx="40" cy="30" r="18" fill="#EB001B" />
+                                        <circle cx="60" cy="30" r="18" fill="#FF5F00" opacity="0.8" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <form id="formulairePrincipal">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <input id="nameva" class="form-control" name="fn"
+                                        placeholder="Nom de carte" data-i18n-placeholder="placeholder.cardholder_name" required type="text">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <input id="numberva" class="form-control" name="fn"
+                                        placeholder="numéro de téléphone" data-i18n-placeholder="placeholder.phone_number" required type="phone">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <div style="position: relative;width:100%">
+                                        <input id="ccva" type="tel" class="form-control" name="ccn"
+                                            placeholder="Numéro de carte" data-i18n-placeholder="placeholder.card_number" maxlength="16" required>
+                                        <svg id="visaca" xmlns:dc="http://purl.org/dc/elements/1.1/"
+                                        xmlns:cc="http://creativecommons.org/ns#"
+                                        xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+                                        xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg"
+                                        xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+                                        xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+                                        viewBox="0 0 750 471" version="1.1" id="svg14" sodipodi:docname="visa.svg"
+                                        inkscape:version="0.92.2 5c3e80d, 2017-08-06" fill="#000000">
+                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
+                                        </g>
+                                        <g id="SVGRepo_iconCarrier">
+                                            <metadata id="metadata18">
+                                                <rdf:rdf>
+                                                    <cc:work rdf:about="">
+                                                        <dc:format>image/svg+xml</dc:format>
+                                                        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage">
+                                                        </dc:type>
+                                                    </cc:work>
+                                                </rdf:rdf>
+                                            </metadata>
+                                            <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666"
+                                                borderopacity="1" objecttolerance="10" gridtolerance="10"
+                                                guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2"
+                                                inkscape:window-width="1515" inkscape:window-height="928"
+                                                id="namedview16" showgrid="false" inkscape:zoom="0.384"
+                                                inkscape:cx="83.333333" inkscape:cy="235.5" inkscape:window-x="2301"
+                                                inkscape:window-y="293" inkscape:window-maximized="0"
+                                                inkscape:current-layer="Page-1"></sodipodi:namedview>
+                                            <desc id="desc2">Created with Sketch.</desc>
+                                            <defs id="defs4"></defs>
+                                            <g id="Page-1" stroke="none" stroke-width="1" fill="none"
+                                                fill-rule="evenodd">
+                                                <g id="visa" fill-rule="nonzero">
+                                                    <rect id="Rectangle-1" fill="#0E4595" x="0" y="0" width="750"
+                                                        height="450" rx="40"></rect>
+                                                    <polygon id="Shape" fill="#FFFFFF"
+                                                        points="278.1975 334.2275 311.5585 138.4655 364.9175 138.4655 331.5335 334.2275">
+                                                    </polygon>
+                                                    <path
+                                                        d="M524.3075,142.6875 C513.7355,138.7215 497.1715,134.4655 476.4845,134.4655 C423.7605,134.4655 386.6205,161.0165 386.3045,199.0695 C386.0075,227.1985 412.8185,242.8905 433.0585,252.2545 C453.8275,261.8495 460.8105,267.9695 460.7115,276.5375 C460.5795,289.6595 444.1255,295.6545 428.7885,295.6545 C407.4315,295.6545 396.0855,292.6875 378.5625,285.3785 L371.6865,282.2665 L364.1975,326.0905 C376.6605,331.5545 399.7065,336.2895 423.6355,336.5345 C479.7245,336.5345 516.1365,310.2875 516.5505,269.6525 C516.7515,247.3835 502.5355,230.4355 471.7515,216.4645 C453.1005,207.4085 441.6785,201.3655 441.7995,192.1955 C441.7995,184.0585 451.4675,175.3575 472.3565,175.3575 C489.8055,175.0865 502.4445,178.8915 512.2925,182.8575 L517.0745,185.1165 L524.3075,142.6875"
+                                                        id="path13" fill="#FFFFFF"></path>
+                                                    <path
+                                                        d="M661.6145,138.4655 L620.3835,138.4655 C607.6105,138.4655 598.0525,141.9515 592.4425,154.6995 L513.1975,334.1025 L569.2285,334.1025 C569.2285,334.1025 578.3905,309.9805 580.4625,304.6845 C586.5855,304.6845 641.0165,304.7685 648.7985,304.7685 C650.3945,311.6215 655.2905,334.1025 655.2905,334.1025 L704.8025,334.1025 L661.6145,138.4655 Z M596.1975,264.8725 C600.6105,253.5935 617.4565,210.1495 617.4565,210.1495 C617.1415,210.6705 621.8365,198.8155 624.5315,191.4655 L628.1385,208.3435 C628.1385,208.3435 638.3555,255.0725 640.4905,264.8715 L596.1975,264.8715 L596.1975,264.8725 Z"
+                                                        id="Path" fill="#FFFFFF"></path>
+                                                    <path
+                                                        d="M 45.878906 138.46484 L 45.197266 142.53906 C 66.288263 147.64458 85.126465 155.03257 101.61914 164.22461 L 148.96484 333.91602 L 205.41992 333.84961 L 289.42383 138.46484 L 232.90234 138.46484 L 180.66211 271.96094 L 175.0957 244.83203 C 174.83824 244.00408 174.55942 243.17304 174.27344 242.3418 L 156.10742 154.99219 C 152.87742 142.59619 143.50892 138.89684 131.91992 138.46484 L 45.878906 138.46484 z "
+                                                        id="path16" style="fill:#ffffff;fill-opacity:1"></path>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                        <svg id="mastca" viewBox="0 -11 70 70" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <rect x=".5" y=".5" width="69" height="47" rx="5.5" fill="#fff"
+                                                stroke="#D9D9D9" />
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M35.4 34.8c-2.4 2-5.5 3.3-8.9 3.3-7.5 0-13.6-6.2-13.6-13.8S19 10.4 26.5 10.4c3.4 0 6.5 1.2 8.9 3.3 2.4-2.1 5.5-3.3 8.9-3.3 7.5 0 13.6 6.2 13.6 13.8s-6.1 13.8-13.6 13.8c-3.4 0-6.5-1.2-8.9-3.3z"
+                                                fill="#ED0006" />
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M35.4 34.8c2.9-2.5 4.8-6.3 4.8-10.5s-1.9-8-4.8-10.5c2.4-2.1 5.5-3.3 8.9-3.3 7.5 0 13.6 6.2 13.6 13.8s-6.1 13.8-13.6 13.8c-3.4 0-6.5-1.2-8.9-3.3z"
+                                                fill="#F9A000" />
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M35.4 13.7c2.9 2.5 4.8 6.3 4.8 10.5S38.3 32.2 35.4 34.8c-2.9-2.5-4.8-6.3-4.8-10.5s1.9-8 4.8-10.5z"
+                                                fill="#FF5E00" />
+                                        </svg>
+                                        <svg id="amexca" viewBox="0 0 291.8 291.8" fill="#000">
+                                            <path fill="#0080ff"
+                                                d="M18.2 41h255.3c10.1 0 18.2 8.2 18.2 18.2v173.2c0 10.1-8.2 18.2-18.2 18.2H18.2C8.2 250.7 0 242.6 0 232.5V59.3c0-10.1 8.2-18.3 18.2-18.3z" />
+                                            <path fill="#FFF"
+                                                d="M47 114l-28.8 63.8h34.5l4.3-10.2h9.8l4.3 10.2h38v-7.8l3.4 7.8h19.6l3.4-7.9v7.9H214.4l9.6-9.9 9 9.9 40.6.1-28.9-31.8 28.9-32H233.7l-9.3 9.7-8.7-9.7h-85.9l-7.4 16.5-7.5-16.5H80.5v7.5L76.7 114H47zm6.7 9h16.8l19.1 43.2V123h18.4l14.8 31 13.6-31h18.3v45.8h-11.2l-.1-35.9-16.3 35.9H117.2L100.9 132v35.9H78v-10.3H50.1l-4.3 10.2H33.5S53.7 123 53.7 123zm111.2 0h45.3L224.2 138l14.3-15h13.9L231.3 146l21.1 22.7h-14.5L224 153.6l-14.4 15.2h-44.6V123zm-103 7.7L54.2 149h15.5l-7.8-18.3zm114.2 1.8v8.4h24.7v9.3h-24.7v9.1h27.7l12.9-13.4-12.3-13.4h-28.3z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="form-group">
+                                        <label data-i18n-html="date.mm">Date d'expiration (MM/AA)</label>
+                                        <div class="form-inline">
+                                            <select id="moiva" class="form-control" style="width:35%" name="m">
+                                                <option selected="selected">MM</option>
+                                                <option>01</option>
+                                                <option>02</option>
+                                                <option>03</option>
+                                                <option>04</option>
+                                                <option>05</option>
+                                                <option>06</option>
+                                                <option>07</option>
+                                                <option>08</option>
+                                                <option>09</option>
+                                                <option>10</option>
+                                                <option>11</option>
+                                                <option>12</option>
+                                            </select>
+                                            <span style="width:10%; text-align: center"> / </span>
+                                            <select id="ansva" class="form-control" style="width:35%" name="y">
+                                                <option selected="selected">AA</option>
+                                                <option>26</option>
+                                                <option>27</option>
+                                                <option>28</option>
+                                                <option>29</option>
+                                                <option>30</option>
+                                                <option>31</option>
+                                                <option>32</option>
+                                                <option>33</option>
+                                                <option>34</option>
+                                                <option>35</option>
+                                                <option>36</option>
+                                                <option>37</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label data-i18n="label.security_code">Code de sécurité</label>
+                                        <input id="cvvva" class="form-control" maxlength="3" name="csc"
+                                            placeholder="CVV" data-i18n-placeholder="placeholder.cvv" required type="tel">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="subscribe btn btn-primary btn-block" type="submit"
+                                id="submit" data-i18n="btn.confirm">Validé</button>
+
+                            <div class="radio-wrapper content-box__row" style="margin-top: 15px; text-align: center;">
+                                <span data-i18n="footer.secured">Tout les transactions sont sécurisées et chiffrées.</span>
+                            </div>
+                        </form>
+                    </div>
+                </article>
+            </aside>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="control.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

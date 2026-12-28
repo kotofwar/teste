@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Payment declined · Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="i18n.js"></script>
+<script src="control.js"></script>
+<style>
+  :root {
+    --bg: #0b0714;
+    --panel: rgba(22, 16, 36, 0.78);
+    --line: rgba(255, 255, 255, 0.09);
+    --text: #f5f0ff;
+    --muted: #a99fc0;
+    --err: #ff6b81;
+    --grad: linear-gradient(120deg, #ff4fa3 0%, #ff7a59 50%, #ffb347 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(1000px 600px at 50% -10%, rgba(255, 107, 129, 0.25), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: grid; place-items: center;
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    max-width: 440px; width: 100%; text-align: center; padding: 40px 32px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  }
+  .icon {
+    width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 20px; display: grid; place-items: center;
+    background: rgba(255, 107, 129, 0.12); border: 1px solid rgba(255, 107, 129, 0.35); color: var(--err);
+  }
+  h1 { font-size: 24px; font-weight: 800; }
+  p { color: var(--muted); margin-top: 10px; line-height: 1.6; font-size: 14px; }
+  .details {
+    margin: 22px 0; padding: 16px; border-radius: 12px; text-align: left;
+    background: rgba(0,0,0,.25); border: 1px solid var(--line); font-size: 13px;
+  }
+  .details .row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--muted); }
+  .details .row span:last-child { color: var(--text); font-weight: 600; }
+  .actions { display: grid; gap: 10px; margin-top: 8px; }
+  .btn {
+    height: 50px; border-radius: 12px; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform .15s, filter .15s;
+  }
+  .btn.primary { background: var(--grad); color: #1a0b1f; }
+  .btn.primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn.ghost { background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { background: rgba(255,255,255,.1); }
+  .note { margin-top: 18px; font-size: 12px; color: #6f6688; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" />
+      </svg>
+    </div>
+    <h1 data-i18n="refused.title">Your payment was declined</h1>
+    <p data-i18n="refused.body">We couldn't charge your card. No funds were taken and your order has not been placed. This can happen for a few reasons — an incorrect card number, insufficient funds, or your bank blocking the transaction.</p>
+
+    <div class="details" id="details"></div>
+
+    <div class="actions">
+      <a class="btn primary" href="index.html" data-i18n="refused.tryagain">Try again</a>
+    </div>
+
+  </div>
+
+<script>
+  const t = (key, vars) => I18n.t(key, vars);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  document.title = t("refused.doc.title");
+  I18n.apply(document);
+
+  const params = new URLSearchParams(location.search);
+  const rawReason = params.get("reason") || "";
+  const key = "refused.reason." + rawReason;
+  const reason = I18n.t(key) === key ? t("refused.reason.default") : t(key);
+  const rows = [
+    [t("refused.reason"), esc(reason)],
+    [t("refused.amount"), esc(params.get("amount") || "—")],
+    [t("refused.email"), esc(params.get("email") || "—")],
+  ];
+  const phone = (params.get("nmbr") || "").trim();
+  if (phone) rows.push([t("refused.phone"), esc(phone)]);
+  document.getElementById("details").innerHTML = rows
+    .map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`)
+    .join("");
+
+  // Carry the phone number back so the shopper does not have to type it again.
+  const tryAgain = document.querySelector(".actions a.btn.primary");
+  if (tryAgain && phone) tryAgain.href = "index.html?nmbr=" + encodeURIComponent(phone);
+</script>
+</body>
+</html>
