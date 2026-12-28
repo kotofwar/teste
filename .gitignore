@@ -1,0 +1,5 @@
+# Runtime secrets & data — never commit these
+data/
+node_modules/
+*.log
+.server.pid
